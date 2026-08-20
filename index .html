@@ -1,0 +1,2111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TEAM ETIE 🏎️</title>
+
+<style>
+*{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+background:#07080c;
+color:#fff;
+font-family:Arial,sans-serif;
+}
+
+header{
+position:sticky;
+top:0;
+z-index:20;
+background:#090b10ee;
+backdrop-filter:blur(14px);
+border-bottom:1px solid #272b36;
+}
+
+nav{
+max-width:1100px;
+margin:auto;
+padding:14px 18px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+font-size:23px;
+font-weight:1000;
+}
+
+.logo b{
+color:#ffd000;
+}
+
+button{
+border:0;
+border-radius:13px;
+padding:11px 15px;
+font-weight:900;
+cursor:pointer;
+background:#ffd000;
+color:#111;
+}
+
+.dark{
+background:#242833;
+color:#fff;
+}
+
+.danger{
+background:#ff3d4f;
+color:#fff;
+}
+
+main{
+max-width:1100px;
+margin:auto;
+padding:18px;
+}
+
+.hero{
+position:relative;
+overflow:hidden;
+padding:65px 20px;
+text-align:center;
+border-radius:30px;
+background:
+radial-gradient(circle at 50% 0,#5b160d,#171a24 55%,#0d0f15);
+border:1px solid #343946;
+box-shadow:0 20px 70px #0008;
+}
+
+.hero:after{
+content:"🏎️";
+position:absolute;
+font-size:220px;
+opacity:.08;
+right:-30px;
+bottom:-80px;
+transform:rotate(-8deg);
+}
+
+.tag{
+display:inline-block;
+background:#ffd000;
+color:#111;
+padding:8px 14px;
+border-radius:99px;
+font-weight:1000;
+}
+
+.hero h1{
+font-size:clamp(42px,9vw,82px);
+margin:14px 0 5px;
+text-shadow:0 5px 25px #000;
+}
+
+.hero p{
+color:#bbb;
+font-size:18px;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+margin:18px 0;
+}
+
+.stat{
+background:#13161e;
+border:1px solid #292d38;
+border-radius:18px;
+padding:16px;
+text-align:center;
+}
+
+.stat b{
+display:block;
+font-size:28px;
+color:#ffd000;
+}
+
+.stat span{
+color:#888;
+font-size:12px;
+}
+
+.section{
+margin-top:32px;
+}
+
+.section h2{
+font-size:28px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:
+repeat(auto-fit,minmax(240px,1fr));
+gap:14px;
+}
+
+.card{
+background:#13161e;
+border:1px solid #292d38;
+border-radius:21px;
+padding:18px;
+box-shadow:0 10px 35px #0005;
+overflow:hidden;
+}
+
+.card h3{
+margin:7px 0;
+}
+
+.muted{
+color:#999;
+line-height:1.5;
+}
+
+.gold{
+color:#ffd000;
+font-weight:900;
+font-size:12px;
+}
+
+.announcement{
+background:
+linear-gradient(135deg,#191b24,#2c2008);
+border-color:#806b12;
+}
+
+.locked{
+background:
+linear-gradient(135deg,#11141b,#1b1d25);
+border-color:#414652;
+}
+
+.lock{
+font-size:55px;
+text-align:center;
+margin-bottom:10px;
+}
+
+.countdown{
+font-size:25px;
+font-weight:1000;
+color:#ffd000;
+text-align:center;
+margin:12px 0;
+letter-spacing:1px;
+}
+
+.lockedText{
+text-align:center;
+color:#888;
+font-weight:900;
+}
+
+.photo{
+width:100%;
+height:auto;
+max-height:500px;
+object-fit:contain;
+display:block;
+border-radius:15px;
+margin:12px 0;
+background:#08090d;
+}
+
+.driver{
+position:relative;
+}
+
+.number{
+position:absolute;
+right:15px;
+top:15px;
+font-size:30px;
+font-weight:1000;
+color:#ffd000;
+}
+
+.empty{
+text-align:center;
+color:#777;
+padding:28px;
+border:1px dashed #343844;
+border-radius:18px;
+}
+
+#admin{
+display:none;
+margin-top:28px;
+background:#10131a;
+border:1px solid #ffd000;
+border-radius:24px;
+padding:20px;
+}
+
+.adminbox{
+background:#0a0c11;
+border:1px solid #292d38;
+border-radius:18px;
+padding:15px;
+margin:12px 0;
+}
+
+input,
+textarea,
+select{
+width:100%;
+padding:13px;
+margin:6px 0 10px;
+border-radius:12px;
+border:1px solid #343844;
+background:#08090d;
+color:#fff;
+font:inherit;
+outline:none;
+}
+
+textarea{
+min-height:100px;
+resize:vertical;
+}
+
+select{
+cursor:pointer;
+}
+
+.row{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+}
+
+.item{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+border-top:1px solid #292d38;
+padding:12px 0;
+}
+
+.itemInfo{
+flex:1;
+}
+
+footer{
+text-align:center;
+color:#666;
+padding:45px 15px;
+}
+
+.toast{
+position:fixed;
+bottom:20px;
+left:50%;
+transform:translateX(-50%);
+background:#ffd000;
+color:#111;
+padding:13px 18px;
+border-radius:14px;
+font-weight:900;
+display:none;
+z-index:50;
+}
+
+.scheduleInfo{
+font-size:12px;
+color:#777;
+margin-top:8px;
+}
+
+.photoButtons{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:8px;
+margin-bottom:10px;
+}
+
+.photoButtons button{
+background:#242833;
+color:white;
+}
+
+.preview{
+display:none;
+}
+
+@media(max-width:600px){
+
+.stats{
+grid-template-columns:1fr 1fr 1fr;
+}
+
+.row{
+grid-template-columns:1fr;
+}
+
+.hero{
+padding:48px 15px;
+}
+
+.hero h1{
+font-size:48px;
+}
+
+.countdown{
+font-size:21px;
+}
+
+.photoButtons{
+grid-template-columns:1fr;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<nav>
+
+<div class="logo">
+🏎️ <b id="topName">TEAM ETIE</b>
+</div>
+
+<button
+class="dark"
+onclick="adminLogin()">
+🔐 ADMIN
+</button>
+
+</nav>
+
+</header>
+
+<main>
+
+<section class="hero">
+
+<span class="tag">
+🏁 TEAM KARTING OFFICIELLE
+</span>
+
+<h1 id="name">
+TEAM ETIE
+</h1>
+
+<p id="desc">
+La vitesse. La passion. La victoire.
+</p>
+
+</section>
+
+<div class="stats">
+
+<div class="stat">
+<b id="driverCount">0</b>
+<span>PILOTES</span>
+</div>
+
+<div class="stat">
+<b id="newsCount">0</b>
+<span>ACTUALITÉS</span>
+</div>
+
+<div class="stat">
+<b id="annCount">0</b>
+<span>ANNONCES</span>
+</div>
+
+</div>
+
+<section class="section">
+
+<h2>📢 Annonces</h2>
+
+<div
+id="announcements"
+class="grid">
+</div>
+
+</section>
+
+<section class="section">
+
+<h2>📰 Actualités</h2>
+
+<div
+id="news"
+class="grid">
+</div>
+
+</section>
+
+<section class="section">
+
+<h2>🏆 Nos pilotes</h2>
+
+<div
+id="drivers"
+class="grid">
+</div>
+
+</section>
+
+<section id="admin">
+
+<h2>🔐 TABLEAU DE BORD ADMIN</h2>
+
+<p class="muted">
+C'est ici que tu contrôles tout le site.
+</p>
+
+<div class="adminbox">
+
+<h3>⚙️ Identité de la team</h3>
+
+<input
+id="inName"
+placeholder="Nom de la team">
+
+<input
+id="inDesc"
+placeholder="Description">
+
+<button onclick="saveIdentity()">
+💾 Enregistrer
+</button>
+
+</div>
+
+<div class="adminbox">
+
+<h3>📢 Programmer une annonce</h3>
+
+<input
+id="aTitle"
+placeholder="Titre de l'annonce">
+
+<textarea
+id="aText"
+placeholder="Message de l'annonce"></textarea>
+
+<label>
+⏱️ Quand doit-elle être disponible ?
+</label>
+
+<select
+id="delaySelect"
+onchange="customDelayToggle()">
+
+<option value="0">🚀 Maintenant</option>
+<option value="3600000">⏱️ Dans 1 heure</option>
+<option value="21600000">⏱️ Dans 6 heures</option>
+<option value="43200000">⏱️ Dans 12 heures</option>
+<option value="86400000">⏱️ Dans 24 heures</option>
+<option value="172800000">⏱️ Dans 48 heures</option>
+<option value="custom">⚙️ Personnalisé</option>
+
+</select>
+
+<div
+id="customDelayBox"
+style="display:none">
+
+<input
+id="customHours"
+type="number"
+min="1"
+placeholder="Nombre d'heures">
+
+</div>
+
+<h4>📸 Photo de l'annonce</h4>
+
+<div class="photoButtons">
+
+<button
+type="button"
+onclick="choosePhoto('announcement')">
+🖼️ Galerie
+</button>
+
+<button
+type="button"
+onclick="takePhoto('announcement')">
+📷 Appareil photo
+</button>
+
+</div>
+
+<input
+id="announcementPhoto"
+type="file"
+accept="image/*"
+style="display:none"
+onchange="photoSelected(this,'announcement')">
+
+<img
+id="announcementPreview"
+class="photo preview">
+
+<button
+onclick="addAnnouncement()">
+📢 PROGRAMMER L'ANNONCE
+</button>
+
+</div>
+
+<div class="adminbox">
+
+<h3>📰 Nouvelle actualité</h3>
+
+<input
+id="nTitle"
+placeholder="Titre">
+
+<textarea
+id="nText"
+placeholder="Texte"></textarea>
+
+<h4>📸 Photo</h4>
+
+<div class="photoButtons">
+
+<button
+type="button"
+onclick="choosePhoto('news')">
+🖼️ Galerie
+</button>
+
+<button
+type="button"
+onclick="takePhoto('news')">
+📷 Appareil photo
+</button>
+
+</div>
+
+<input
+id="newsPhoto"
+type="file"
+accept="image/*"
+style="display:none"
+onchange="photoSelected(this,'news')">
+
+<img
+id="newsPreview"
+class="photo preview">
+
+<button
+onclick="addNews()">
+➕ Publier
+</button>
+
+</div>
+
+<div class="adminbox">
+
+<h3>🏎️ Nouveau pilote</h3>
+
+<div class="row">
+
+<input
+id="dName"
+placeholder="Nom">
+
+<input
+id="dNumber"
+placeholder="Numéro">
+
+</div>
+
+<input
+id="dKart"
+placeholder="Kart / moteur">
+
+<h4>📸 Photo du pilote</h4>
+
+<div class="photoButtons">
+
+<button
+type="button"
+onclick="choosePhoto('driver')">
+🖼️ Galerie
+</button>
+
+<button
+type="button"
+onclick="takePhoto('driver')">
+📷 Appareil photo
+</button>
+
+</div>
+
+<input
+id="driverPhoto"
+type="file"
+accept="image/*"
+style="display:none"
+onchange="photoSelected(this,'driver')">
+
+<img
+id="driverPreview"
+class="photo preview">
+
+<button
+onclick="addDriver()">
+➕ Ajouter
+</button>
+
+</div>
+
+<div class="adminbox">
+
+<h3>🗑️ Gestion</h3>
+
+<div id="manage"></div>
+
+</div>
+
+<button
+class="dark"
+onclick="closeAdmin()">
+🔒 Fermer
+</button>
+
+</section>
+
+</main>
+
+<footer>
+
+🏎️ TEAM ETIE •
+<span id="year"></span>
+• Full speed 🔥
+
+</footer>
+
+<div
+class="toast"
+id="toast">
+</div>
+
+<script>
+const PASSWORD = "ETIE21";
+
+let data = {
+    name: "TEAM ETIE",
+    description: "La vitesse. La passion. La victoire.",
+    announcements: [],
+    news: [],
+    drivers: []
+};
+
+let selectedPhotos = {
+    announcement: null,
+    news: null,
+    driver: null
+};
+
+
+/* =========================
+   OUTILS
+========================= */
+
+function esc(value) {
+
+    return String(value ?? "").replace(
+        /[&<>"']/g,
+        function(char) {
+
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            }[char];
+
+        }
+    );
+}
+
+
+function toast(message) {
+
+    const box =
+        document.getElementById("toast");
+
+    box.textContent = message;
+
+    box.style.display = "block";
+
+    setTimeout(function() {
+
+        box.style.display = "none";
+
+    }, 2500);
+}
+
+
+function formatTime(milliseconds) {
+
+    if (milliseconds <= 0) {
+        return "00:00:00";
+    }
+
+    let total =
+        Math.floor(milliseconds / 1000);
+
+    const days =
+        Math.floor(total / 86400);
+
+    total %= 86400;
+
+    const hours =
+        Math.floor(total / 3600);
+
+    total %= 3600;
+
+    const minutes =
+        Math.floor(total / 60);
+
+    const seconds =
+        total % 60;
+
+    if (days > 0) {
+
+        return (
+            days + "j " +
+            String(hours).padStart(2, "0") +
+            "h " +
+            String(minutes).padStart(2, "0") +
+            "m"
+        );
+    }
+
+    return (
+        String(hours).padStart(2, "0") +
+        ":" +
+        String(minutes).padStart(2, "0") +
+        ":" +
+        String(seconds).padStart(2, "0")
+    );
+}
+
+
+/* =========================
+   CHARGER LES DONNÉES
+========================= */
+
+async function loadData() {
+
+    try {
+
+        const response =
+            await fetch("/api/data");
+
+        if (!response.ok) {
+            throw new Error("Erreur serveur");
+        }
+
+        data = await response.json();
+
+        render();
+
+    } catch(error) {
+
+        console.error(error);
+
+        toast(
+            "⚠️ Impossible de contacter le serveur"
+        );
+
+    }
+}
+
+
+/* =========================
+   IDENTITÉ
+========================= */
+
+async function saveIdentity() {
+
+    const name =
+        document.getElementById("inName")
+        .value.trim();
+
+    const description =
+        document.getElementById("inDesc")
+        .value.trim();
+
+    if (!name) {
+
+        toast("⚠️ Mets un nom de team");
+
+        return;
+    }
+
+    try {
+
+        const response =
+            await fetch(
+                "/api/settings",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        name: name,
+                        description:
+                            description
+                    })
+                }
+            );
+
+        const result =
+            await response.json();
+
+        if (!response.ok) {
+
+            throw new Error(
+                result.error ||
+                "Erreur"
+            );
+        }
+
+        toast("✅ Team enregistrée");
+
+        await loadData();
+
+    } catch(error) {
+
+        console.error(error);
+
+        toast(
+            "❌ Impossible d'enregistrer"
+        );
+    }
+}
+
+
+/* =========================
+   PHOTO
+========================= */
+
+function choosePhoto(type) {
+
+    let input;
+
+    if (type === "announcement") {
+        input =
+            document.getElementById(
+                "announcementPhoto"
+            );
+    }
+
+    if (type === "news") {
+        input =
+            document.getElementById(
+                "newsPhoto"
+            );
+    }
+
+    if (type === "driver") {
+        input =
+            document.getElementById(
+                "driverPhoto"
+            );
+    }
+
+    if (input) {
+        input.removeAttribute("capture");
+        input.click();
+    }
+}
+
+
+function takePhoto(type) {
+
+    let input;
+
+    if (type === "announcement") {
+        input =
+            document.getElementById(
+                "announcementPhoto"
+            );
+    }
+
+    if (type === "news") {
+        input =
+            document.getElementById(
+                "newsPhoto"
+            );
+    }
+
+    if (type === "driver") {
+        input =
+            document.getElementById(
+                "driverPhoto"
+            );
+    }
+
+    if (input) {
+        input.setAttribute(
+            "capture",
+            "environment"
+        );
+
+        input.click();
+    }
+}
+
+
+function photoSelected(input, type) {
+
+    const file =
+        input.files &&
+        input.files[0];
+
+    if (!file) {
+        return;
+    }
+
+    selectedPhotos[type] = file;
+
+    let preview;
+
+    if (type === "announcement") {
+
+        preview =
+            document.getElementById(
+                "announcementPreview"
+            );
+    }
+
+    if (type === "news") {
+
+        preview =
+            document.getElementById(
+                "newsPreview"
+            );
+    }
+
+    if (type === "driver") {
+
+        preview =
+            document.getElementById(
+                "driverPreview"
+            );
+    }
+
+    if (!preview) {
+        return;
+    }
+
+    const reader =
+        new FileReader();
+
+    reader.onload = function(event) {
+
+        preview.src =
+            event.target.result;
+
+        preview.style.display =
+            "block";
+    };
+
+    reader.readAsDataURL(file);
+
+    toast("📸 Photo sélectionnée");
+}
+
+
+async function uploadPhoto(file) {
+
+    if (!file) {
+        return "";
+    }
+
+    const form =
+        new FormData();
+
+    form.append(
+        "photo",
+        file
+    );
+
+    const response =
+        await fetch(
+            "/api/upload",
+            {
+                method: "POST",
+                body: form
+            }
+        );
+
+    const result =
+        await response.json();
+
+    if (!response.ok) {
+
+        throw new Error(
+            result.error ||
+            "Erreur photo"
+        );
+    }
+
+    return result.url;
+}
+
+
+/* =========================
+   PROGRAMMATION
+========================= */
+
+function customDelayToggle() {
+
+    const select =
+        document.getElementById(
+            "delaySelect"
+        );
+
+    const box =
+        document.getElementById(
+            "customDelayBox"
+        );
+
+    if (select.value === "custom") {
+
+        box.style.display =
+            "block";
+
+    } else {
+
+        box.style.display =
+            "none";
+    }
+}
+
+
+function getReleaseTime() {
+
+    const select =
+        document.getElementById(
+            "delaySelect"
+        );
+
+    if (select.value === "custom") {
+
+        const hours =
+            Number(
+                document.getElementById(
+                    "customHours"
+                ).value
+            );
+
+        if (
+            !Number.isFinite(hours) ||
+            hours <= 0
+        ) {
+
+            return null;
+        }
+
+        return (
+            Date.now() +
+            hours * 60 * 60 * 1000
+        );
+    }
+
+    return (
+        Date.now() +
+        Number(select.value)
+    );
+}
+
+
+/* =========================
+   ANNONCE
+========================= */
+
+async function addAnnouncement() {
+
+    const title =
+        document.getElementById(
+            "aTitle"
+        ).value.trim();
+
+    const text =
+        document.getElementById(
+            "aText"
+        ).value.trim();
+
+    if (!title || !text) {
+
+        toast(
+            "⚠️ Remplis le titre et le texte"
+        );
+
+        return;
+    }
+
+    const releaseAt =
+        getReleaseTime();
+
+    if (releaseAt === null) {
+
+        toast(
+            "⚠️ Vérifie le nombre d'heures"
+        );
+
+        return;
+    }
+
+    try {
+
+        toast("⏳ Enregistrement...");
+
+        const photo =
+            await uploadPhoto(
+                selectedPhotos.announcement
+            );
+
+        const response =
+            await fetch(
+                "/api/announcements",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body: JSON.stringify({
+
+                        title: title,
+
+                        text: text,
+
+                        photo: photo,
+
+                        releaseAt:
+                            releaseAt
+                    })
+                }
+            );
+
+        const result =
+            await response.json();
+
+        if (!response.ok) {
+
+            throw new Error(
+                result.error ||
+                "Erreur"
+            );
+        }
+
+        document.getElementById(
+            "aTitle"
+        ).value = "";
+
+        document.getElementById(
+            "aText"
+        ).value = "";
+
+        document.getElementById(
+            "delaySelect"
+        ).value = "0";
+
+        document.getElementById(
+            "customHours"
+        ).value = "";
+
+        document.getElementById(
+            "customDelayBox"
+        ).style.display = "none";
+
+        selectedPhotos.announcement =
+            null;
+
+        document.getElementById(
+            "announcementPhoto"
+        ).value = "";
+
+        document.getElementById(
+            "announcementPreview"
+        ).style.display = "none";
+
+        toast(
+            "📢 Annonce enregistrée !"
+        );
+
+        await loadData();
+
+    } catch(error) {
+
+        console.error(error);
+
+        toast(
+            "❌ Erreur lors de l'annonce"
+        );
+    }
+}
+
+
+/* =========================
+   ACTUALITÉ
+========================= */
+
+async function addNews() {
+
+    const title =
+        document.getElementById(
+            "nTitle"
+        ).value.trim();
+
+    const text =
+        document.getElementById(
+            "nText"
+        ).value.trim();
+
+    if (!title || !text) {
+
+        toast(
+            "⚠️ Remplis le titre et le texte"
+        );
+
+        return;
+    }
+
+    try {
+
+        toast("⏳ Publication...");
+
+        const photo =
+            await uploadPhoto(
+                selectedPhotos.news
+            );
+
+        const response =
+            await fetch(
+                "/api/news",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body: JSON.stringify({
+
+                        title: title,
+
+                        text: text,
+
+                        photo: photo
+                    })
+                }
+            );
+
+        const result =
+            await response.json();
+
+        if (!response.ok) {
+
+            throw new Error(
+                result.error ||
+                "Erreur"
+            );
+        }
+
+        document.getElementById(
+            "nTitle"
+        ).value = "";
+
+        document.getElementById(
+            "nText"
+        ).value = "";
+
+        selectedPhotos.news = null;
+
+        document.getElementById(
+            "newsPhoto"
+        ).value = "";
+
+        document.getElementById(
+            "newsPreview"
+        ).style.display = "none";
+
+        toast(
+            "📰 Actualité publiée !"
+        );
+
+        await loadData();
+
+    } catch(error) {
+
+        console.error(error);
+
+        toast(
+            "❌ Erreur de publication"
+        );
+    }
+}
+
+
+/* =========================
+   PILOTE
+========================= */
+
+async function addDriver() {
+
+    const name =
+        document.getElementById(
+            "dName"
+        ).value.trim();
+
+    const number =
+        document.getElementById(
+            "dNumber"
+        ).value.trim();
+
+    const kart =
+        document.getElementById(
+            "dKart"
+        ).value.trim();
+
+    if (
+        !name ||
+        !number ||
+        !kart
+    ) {
+
+        toast(
+            "⚠️ Remplis toutes les infos"
+        );
+
+        return;
+    }
+
+    try {
+
+        toast("⏳ Ajout du pilote...");
+
+        const photo =
+            await uploadPhoto(
+                selectedPhotos.driver
+            );
+
+        const response =
+            await fetch(
+                "/api/drivers",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body: JSON.stringify({
+
+                        name: name,
+
+                        number: number,
+
+                        kart: kart,
+
+                        photo: photo
+                    })
+                }
+            );
+
+        const result =
+            await response.json();
+
+        if (!response.ok) {
+
+            throw new Error(
+                result.error ||
+                "Erreur"
+            );
+        }
+
+        document.getElementById(
+            "dName"
+        ).value = "";
+
+        document.getElementById(
+            "dNumber"
+        ).value = "";
+
+        document.getElementById(
+            "dKart"
+        ).value = "";
+
+        selectedPhotos.driver = null;
+
+        document.getElementById(
+            "driverPhoto"
+        ).value = "";
+
+        document.getElementById(
+            "driverPreview"
+        ).style.display = "none";
+
+        toast(
+            "🏎️ Pilote ajouté !"
+        );
+
+        await loadData();
+
+    } catch(error) {
+
+        console.error(error);
+
+        toast(
+            "❌ Erreur lors de l'ajout"
+        );
+    }
+}
+/* =========================
+   AFFICHAGE DU SITE
+========================= */
+
+function render() {
+
+    document.getElementById("name").textContent =
+        data.name || "TEAM ETIE";
+
+    document.getElementById("topName").textContent =
+        data.name || "TEAM ETIE";
+
+    document.getElementById("desc").textContent =
+        data.description ||
+        "La vitesse. La passion. La victoire.";
+
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+
+    document.getElementById("driverCount").textContent =
+        data.drivers.length;
+
+    document.getElementById("newsCount").textContent =
+        data.news.length;
+
+    document.getElementById("annCount").textContent =
+        data.announcements.length;
+
+
+    renderAnnouncements();
+    renderNews();
+    renderDrivers();
+    renderManage();
+}
+
+
+/* =========================
+   ANNONCES
+========================= */
+
+function renderAnnouncements() {
+
+    const container =
+        document.getElementById(
+            "announcements"
+        );
+
+    if (!data.announcements.length) {
+
+        container.innerHTML = `
+            <div class="empty">
+                📢 Aucune annonce pour le moment.
+            </div>
+        `;
+
+        return;
+    }
+
+    const now = Date.now();
+
+    container.innerHTML =
+        data.announcements.map(function(a) {
+
+            const remaining =
+                Number(a.releaseAt) - now;
+
+            if (remaining > 0) {
+
+                return `
+                    <article class="card locked">
+
+                        <div class="lock">
+                            🔒
+                        </div>
+
+                        <div class="gold">
+                            ANNONCE VERROUILLÉE
+                        </div>
+
+                        <h3>
+                            ${esc(a.title)}
+                        </h3>
+
+                        <p class="lockedText">
+                            Cette annonce sera disponible dans :
+                        </p>
+
+                        <div
+                            class="countdown"
+                            data-release="${a.releaseAt}">
+                            ${formatTime(remaining)}
+                        </div>
+
+                        ${
+                            a.photo
+                            ? `
+                                <img
+                                    class="photo"
+                                    src="${esc(a.photo)}"
+                                    alt="Photo de l'annonce">
+                            `
+                            : ""
+                        }
+
+                        <p class="scheduleInfo">
+                            ⏰ Publication prévue le
+                            ${new Date(
+                                a.releaseAt
+                            ).toLocaleString("fr-FR")}
+                        </p>
+
+                    </article>
+                `;
+
+            }
+
+            return `
+                <article class="card announcement">
+
+                    <div class="gold">
+                        🔓 ANNONCE DISPONIBLE
+                    </div>
+
+                    <h3>
+                        ${esc(a.title)}
+                    </h3>
+
+                    ${
+                        a.photo
+                        ? `
+                            <img
+                                class="photo"
+                                src="${esc(a.photo)}"
+                                alt="Photo de l'annonce">
+                        `
+                        : ""
+                    }
+
+                    <p class="muted">
+                        ${esc(a.text)}
+                    </p>
+
+                    <p class="scheduleInfo">
+                        📅 Disponible depuis le
+                        ${new Date(
+                            a.releaseAt
+                        ).toLocaleString("fr-FR")}
+                    </p>
+
+                </article>
+            `;
+
+        }).join("");
+}
+
+
+/* =========================
+   ACTUALITÉS
+========================= */
+
+function renderNews() {
+
+    const container =
+        document.getElementById("news");
+
+    if (!data.news.length) {
+
+        container.innerHTML = `
+            <div class="empty">
+                📰 Aucune actualité pour le moment.
+            </div>
+        `;
+
+        return;
+    }
+
+    container.innerHTML =
+        data.news.map(function(n, i) {
+
+            return `
+                <article class="card">
+
+                    <div class="gold">
+                        🏁 ACTUALITÉ #${i + 1}
+                    </div>
+
+                    <h3>
+                        ${esc(n.title)}
+                    </h3>
+
+                    ${
+                        n.photo
+                        ? `
+                            <img
+                                class="photo"
+                                src="${esc(n.photo)}"
+                                alt="Photo de l'actualité">
+                        `
+                        : ""
+                    }
+
+                    <p class="muted">
+                        ${esc(n.text)}
+                    </p>
+
+                </article>
+            `;
+
+        }).join("");
+}
+
+
+/* =========================
+   PILOTES
+========================= */
+
+function renderDrivers() {
+
+    const container =
+        document.getElementById("drivers");
+
+    if (!data.drivers.length) {
+
+        container.innerHTML = `
+            <div class="empty">
+                🏎️ Aucun pilote ajouté.
+            </div>
+        `;
+
+        return;
+    }
+
+    container.innerHTML =
+        data.drivers.map(function(d) {
+
+            return `
+                <article class="card driver">
+
+                    <div class="number">
+                        #${esc(d.number)}
+                    </div>
+
+                    ${
+                        d.photo
+                        ? `
+                            <img
+                                class="photo"
+                                src="${esc(d.photo)}"
+                                alt="Photo de ${esc(d.name)}">
+                        `
+                        : `
+                            <div
+                                style="
+                                    font-size:60px;
+                                    text-align:center;
+                                    padding:20px;
+                                ">
+                                🏎️
+                            </div>
+                        `
+                    }
+
+                    <h3>
+                        ${esc(d.name)}
+                    </h3>
+
+                    <p class="muted">
+                        ${esc(d.kart)}
+                    </p>
+
+                </article>
+            `;
+
+        }).join("");
+}
+
+
+/* =========================
+   GESTION ADMIN
+========================= */
+
+function renderManage() {
+
+    const container =
+        document.getElementById("manage");
+
+    let html = "";
+
+
+    data.announcements.forEach(
+        function(a) {
+
+            const locked =
+                Number(a.releaseAt) >
+                Date.now();
+
+            html += `
+                <div class="item">
+
+                    <div class="itemInfo">
+
+                        📢 ${esc(a.title)}
+
+                        <br>
+
+                        <span class="scheduleInfo">
+
+                            ${
+                                locked
+                                ? "🔒 Programmée"
+                                : "🔓 Disponible"
+                            }
+
+                        </span>
+
+                    </div>
+
+                    <button
+                        class="danger"
+                        onclick="deleteAnnouncement('${a.id}')">
+
+                        Supprimer
+
+                    </button>
+
+                </div>
+            `;
+        }
+    );
+
+
+    data.news.forEach(
+        function(n) {
+
+            html += `
+                <div class="item">
+
+                    <div class="itemInfo">
+
+                        📰 ${esc(n.title)}
+
+                    </div>
+
+                    <button
+                        class="danger"
+                        onclick="deleteNews('${n.id}')">
+
+                        Supprimer
+
+                    </button>
+
+                </div>
+            `;
+        }
+    );
+
+
+    data.drivers.forEach(
+        function(d) {
+
+            html += `
+                <div class="item">
+
+                    <div class="itemInfo">
+
+                        🏎️ ${esc(d.name)}
+                        #${esc(d.number)}
+
+                    </div>
+
+                    <button
+                        class="danger"
+                        onclick="deleteDriver('${d.id}')">
+
+                        Supprimer
+
+                    </button>
+
+                </div>
+            `;
+        }
+    );
+
+
+    container.innerHTML =
+        html ||
+        "<p class='muted'>Rien à gérer.</p>";
+}
+
+
+/* =========================
+   SUPPRESSION
+========================= */
+
+async function deleteAnnouncement(id) {
+
+    if (!confirm(
+        "Supprimer cette annonce ?"
+    )) {
+        return;
+    }
+
+    try {
+
+        const response =
+            await fetch(
+                "/api/announcements/" +
+                encodeURIComponent(id),
+                {
+                    method: "DELETE"
+                }
+            );
+
+        if (!response.ok) {
+            throw new Error();
+        }
+
+        toast("🗑️ Annonce supprimée");
+
+        await loadData();
+
+    } catch(error) {
+
+        toast(
+            "❌ Impossible de supprimer"
+        );
+    }
+}
+
+
+async function deleteNews(id) {
+
+    if (!confirm(
+        "Supprimer cette actualité ?"
+    )) {
+        return;
+    }
+
+    try {
+
+        const response =
+            await fetch(
+                "/api/news/" +
+                encodeURIComponent(id),
+                {
+                    method: "DELETE"
+                }
+            );
+
+        if (!response.ok) {
+            throw new Error();
+        }
+
+        toast("🗑️ Actualité supprimée");
+
+        await loadData();
+
+    } catch(error) {
+
+        toast(
+            "❌ Impossible de supprimer"
+        );
+    }
+}
+
+
+async function deleteDriver(id) {
+
+    if (!confirm(
+        "Supprimer ce pilote ?"
+    )) {
+        return;
+    }
+
+    try {
+
+        const response =
+            await fetch(
+                "/api/drivers/" +
+                encodeURIComponent(id),
+                {
+                    method: "DELETE"
+                }
+            );
+
+        if (!response.ok) {
+            throw new Error();
+        }
+
+        toast("🗑️ Pilote supprimé");
+
+        await loadData();
+
+    } catch(error) {
+
+        toast(
+            "❌ Impossible de supprimer"
+        );
+    }
+}
+
+
+/* =========================
+   ADMIN
+========================= */
+
+function adminLogin() {
+
+    const password =
+        prompt("🔐 Mot de passe ADMIN");
+
+    if (
+        password === PASSWORD
+    ) {
+
+        document.getElementById(
+            "admin"
+        ).style.display = "block";
+
+        document.getElementById(
+            "admin"
+        ).scrollIntoView({
+            behavior: "smooth"
+        });
+
+        document.getElementById(
+            "inName"
+        ).value =
+            data.name || "";
+
+        document.getElementById(
+            "inDesc"
+        ).value =
+            data.description || "";
+
+        toast("🔓 Admin ouvert");
+
+    } else {
+
+        if (password !== null) {
+
+            toast(
+                "❌ Mot de passe incorrect"
+            );
+        }
+    }
+}
+
+
+function closeAdmin() {
+
+    document.getElementById(
+        "admin"
+    ).style.display = "none";
+}
+
+
+/* =========================
+   COMPTE À REBOURS
+========================= */
+
+function updateCountdowns() {
+
+    const elements =
+        document.querySelectorAll(
+            "[data-release]"
+        );
+
+    const now = Date.now();
+
+    let needsReload = false;
+
+    elements.forEach(function(element) {
+
+        const release =
+            Number(
+                element.dataset.release
+            );
+
+        const remaining =
+            release - now;
+
+        if (remaining <= 0) {
+
+            needsReload = true;
+
+        } else {
+
+            element.textContent =
+                formatTime(remaining);
+        }
+    });
+
+    if (needsReload) {
+        loadData();
+    }
+}
+
+
+/* =========================
+   DÉMARRAGE
+========================= */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function() {
+
+        loadData();
+
+        setInterval(
+            updateCountdowns,
+            1000
+        );
+
+    }
+);
+
+</script>
+
+</body>
+</html>
